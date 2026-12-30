@@ -1,4 +1,5 @@
-﻿using Raylib_cs;
+﻿using System.Reflection.Metadata;
+using Raylib_cs;
 
 namespace Dyfodol;
 
@@ -33,7 +34,7 @@ static class Program
 
         Raylib.ClearBackground(Color.White);
 
-        
+
         
         Raylib.EndDrawing();
     }
