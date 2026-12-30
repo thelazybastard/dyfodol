@@ -1,4 +1,6 @@
 ﻿using Raylib_cs;
+using Dyfodol.Player;
+using Dyfodol.Enemy;
 
 namespace Dyfodol;
 
@@ -13,7 +15,7 @@ static class Program
     {
         Raylib.InitWindow(screenWidth, screenHeight, name);
 
-        Player player = new Player();
+        Player.Player player = new Player.Player();
         
         while (!Raylib.WindowShouldClose())
         {
@@ -29,7 +31,7 @@ static class Program
         
     }
 
-    public static void Draw(ref Player player)
+    public static void Draw(ref Player.Player player)
     {
         Raylib.BeginDrawing();
 
