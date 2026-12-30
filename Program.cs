@@ -1,5 +1,4 @@
-﻿using System.Reflection.Metadata;
-using Raylib_cs;
+﻿using Raylib_cs;
 
 namespace Dyfodol;
 
@@ -13,11 +12,13 @@ static class Program
     public static void Main()
     {
         Raylib.InitWindow(screenWidth, screenHeight, name);
+
+        Player player = new Player();
         
         while (!Raylib.WindowShouldClose())
         {
             Update();
-            Draw();
+            Draw(ref player);
         }
 
         Raylib.CloseWindow();
@@ -28,13 +29,13 @@ static class Program
         
     }
 
-    public static void Draw()
+    public static void Draw(ref Player player)
     {
         Raylib.BeginDrawing();
 
         Raylib.ClearBackground(Color.White);
 
-
+        player.Draw();
         
         Raylib.EndDrawing();
     }
