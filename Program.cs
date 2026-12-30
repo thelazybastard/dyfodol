@@ -30,14 +30,14 @@ static class Program
         
         while (!Raylib.WindowShouldClose())
         {
-            Update(ref player, ref enemies);
-            Draw(ref player, ref enemies);
+            Update(player, enemies);
+            Draw(player, enemies);
         }
 
         Raylib.CloseWindow();
     }
 
-    public static void Update(ref Player.Player player, ref List<Enemy.Enemy> enemies)
+    public static void Update(Player.Player player, List<Enemy.Enemy> enemies)
     {
         foreach (var enemy in enemies)
         {
@@ -47,7 +47,7 @@ static class Program
         player.Update();
     }
 
-    public static void Draw(ref Player.Player player, ref List<Enemy.Enemy> enemies)
+    public static void Draw(Player.Player player, List<Enemy.Enemy> enemies)
     {
         Raylib.BeginDrawing();
 
