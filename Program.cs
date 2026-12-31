@@ -30,7 +30,10 @@ static class Program
         Raylib.InitWindow(screenWidth, screenHeight, name);
         Raylib.InitAudioDevice();
 
+        Texture2D test = Raylib.LoadTexture(Path.Join("textures", "player.png"));
+
         player = new Player.Player();
+        player.Init();
         enemies = Utility.Utility.loadEnemies(currentLevel);
 
         music = new Dictionary<string, Music> {
@@ -42,7 +45,7 @@ static class Program
         while (!Raylib.WindowShouldClose())
         {
             Update();
-            Draw();
+            Draw(test);
         }
         
         Raylib.CloseWindow();
@@ -50,20 +53,22 @@ static class Program
 
     public static void Update()
     {
+        float deltaTime = Raylib.GetFrameTime();
+
         musicPlayer?.Update();
         foreach (var enemy in enemies)
         {
             enemy.Update();
         }
 
-        player?.Update();
+        player?.Update(deltaTime);
     }
 
-    public static void Draw()
+    public static void Draw(Texture2D test)
     {
         Raylib.BeginDrawing();
 
-        Raylib.ClearBackground(Color.White);
+        Raylib.ClearBackground(Color.Black);
 
         foreach (var enemy in enemies) {
             enemy.Draw();
