@@ -19,10 +19,9 @@ static class Program
     private static int currentLevel = 1;
 
     private const int maxLevels = 5;
+    
 
     private static GameState gameState = GameState.Regular;
-
-    private static float test = 20;
 
     private static Player.Player player;
     private static List<Enemy.Enemy> enemies;
