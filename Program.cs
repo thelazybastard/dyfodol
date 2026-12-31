@@ -20,25 +20,42 @@ static class Program
 
     private const int maxLevels = 5;
 
+    private static GameState gameState = GameState.Regular;
+
+    private static float test = 20;
+
+    private static Player.Player player;
+    private static List<Enemy.Enemy> enemies;
+
+    private static Dictionary<string, Music> music;
+    private static Utility.MusicPlayer musicPlayer;
+
     public static void Main()
     {
         Raylib.InitWindow(screenWidth, screenHeight, name);
+        Raylib.InitAudioDevice();
 
-        Player.Player player = new Player.Player();
+        player = new Player.Player();
+        enemies = Utility.Utility.loadEnemies(currentLevel);
 
-        List<Enemy.Enemy> enemies = Utility.loadEnemies(currentLevel);
+        music = new Dictionary<string, Music> {
+            {"battle", Raylib.LoadMusicStream(Path.Join("sounds", "battle_music.wav"))},
+        };
+        
+        musicPlayer = new Utility.MusicPlayer(music["battle"]);
         
         while (!Raylib.WindowShouldClose())
         {
-            Update(player, enemies);
-            Draw(player, enemies);
+            Update();
+            Draw();
         }
-
+        
         Raylib.CloseWindow();
     }
 
-    public static void Update(Player.Player player, List<Enemy.Enemy> enemies)
+    public static void Update()
     {
+        musicPlayer.Update();
         foreach (var enemy in enemies)
         {
             enemy.Update();
@@ -47,7 +64,7 @@ static class Program
         player.Update();
     }
 
-    public static void Draw(Player.Player player, List<Enemy.Enemy> enemies)
+    public static void Draw()
     {
         Raylib.BeginDrawing();
 

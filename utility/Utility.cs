@@ -1,6 +1,6 @@
 using Raylib_cs;
 
-namespace Dyfodol;
+namespace Dyfodol.Utility;
 
 static class Utility
 {
