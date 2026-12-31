@@ -23,21 +23,17 @@ class Player
     private bool heavyCooldown = false;
     private int heavyCooldownLength = 2000; // in miliseconds
 
-    private List<Texture2D>? frames;
-    private Texture2D frame;
-    private Texture2D defaultFrame;
-
+    private Texture2D playerTexture = Raylib.LoadTexture(Path.Join("textures", "player.png"));
     private Rectangle collisionShape;
 
     private int movementSpeed = 300;
-    private int animationSpeed = 5;
     private int dashSpeed = 500;
     
     private MovementState movementState = MovementState.Regular;
 
     public void Update()
     {
-        
+       
     }
 
     public void Draw()

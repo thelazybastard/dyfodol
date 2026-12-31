@@ -13,21 +13,17 @@ static class Program
 {
     private const int screenWidth = 1280;
     private const int screenHeight = 720;
-
     private const string name = "Dyfodol";
 
     private static int currentLevel = 1;
-
     private const int maxLevels = 5;
-    
-
     private static GameState gameState = GameState.Regular;
+    
+    private static Player.Player? player;
+    private static List<Enemy.Enemy> enemies = [];
 
-    private static Player.Player player;
-    private static List<Enemy.Enemy> enemies;
-
-    private static Dictionary<string, Music> music;
-    private static Utility.MusicPlayer musicPlayer;
+    private static Dictionary<string, Music>? music;
+    private static Utility.MusicPlayer? musicPlayer;
 
     public static void Main()
     {
@@ -54,13 +50,13 @@ static class Program
 
     public static void Update()
     {
-        musicPlayer.Update();
+        musicPlayer?.Update();
         foreach (var enemy in enemies)
         {
             enemy.Update();
         }
 
-        player.Update();
+        player?.Update();
     }
 
     public static void Draw()
@@ -73,7 +69,7 @@ static class Program
             enemy.Draw();
         }
 
-        player.Draw();
+        player?.Draw();
         
         Raylib.EndDrawing();
     }

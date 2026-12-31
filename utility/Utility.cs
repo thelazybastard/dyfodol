@@ -3,16 +3,25 @@ using Raylib_cs;
 namespace Dyfodol.Utility;
 
 static class Utility
-{
-//     static List<Texture2D> frameLoader(string spritesheet)
-//     {
-        
-//     }
+{    
+    static List<Rectangle> frameLoader(ref Texture2D spritesheet, int row, int column)
+    {
+        List<Rectangle> frames = [];
 
-//     static Texture2D backgroundLoader()
-//     {
-        
-//     }
+        int frameWidth = spritesheet.Width / column;
+        int frameHeight = spritesheet.Height / row;
+
+        for (int i = 0; i < row; i++)
+        {
+            for (int j = 0; j < column; j++)
+            {
+                frames.Add(new Rectangle(frameWidth * j, frameHeight * i, frameWidth, frameHeight));
+            }
+        }
+
+        return frames;
+    }
+
     public static List<Enemy.Enemy> loadEnemies(int level)
     {
         List<Enemy.Enemy> enemies = [];
