@@ -16,7 +16,7 @@ class Player
 
 
     private bool heavyCooldown = false;
-    private int heavyCooldownLength = 5; // in miliseconds
+    private int heavyCooldownLength = 5; 
 
     private Texture2D playerTexture = Raylib.LoadTexture(Path.Join("textures", "player.png"));
     private Rectangle collisionShape;
@@ -26,10 +26,12 @@ class Player
     private bool canDash = true;
     private double dashStarted = 0.0;
     private double dashCooldownLength = 5;
-    private int dashSpeed = 10000000;
+    private int dashSpeed = 1000;
 
     private Vector2 direction = new Vector2(0,0);
     private Vector2 position;
+
+    private List<Bullet> bullets = [];
     
     public void Init()
     {
@@ -39,16 +41,24 @@ class Player
 
     public void Update(float deltaTime)
     {
-        Input(deltaTime);
+        Movement(deltaTime);
+
+        foreach (var bullet in bullets) {
+            bullet.Update(deltaTime);
+        }
     }
 
     public void Draw()
     {
         
         Raylib.DrawTextureRec(playerTexture, collisionShape, position, Color.White);
+
+        foreach (var bullet in bullets) {
+            bullet.Draw();
+        }
     }
 
-    private void Input(float deltaTime)
+    private void Movement(float deltaTime)
     {
         bool keyRight = Raylib.IsKeyDown(KeyboardKey.D);
         bool keyLeft = Raylib.IsKeyDown(KeyboardKey.A);
@@ -85,5 +95,20 @@ class Player
     public void DepleteHealth()
     {
         health -= 10;
+    }
+
+    public void Shoot()
+    {
+        bullets.Add(new Bullet(new Vector2(position.X + (playerTexture.Width / 2), position.Y - (playerTexture.Height / 2))));
+    }
+
+    public Rectangle ReturnCollisionShape()
+    {
+        return collisionShape;
+    }
+
+    public int Health()
+    {
+        return health;
     }
 }

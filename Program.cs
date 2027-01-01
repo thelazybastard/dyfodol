@@ -1,4 +1,5 @@
-﻿using Raylib_cs;
+﻿using System.Net;
+using Raylib_cs;
 
 namespace Dyfodol;
 
@@ -7,6 +8,7 @@ enum GameState
     Regular,
     Boss,
     FinalBoss,
+    GameOver,
 }
 
 static class Program
@@ -21,7 +23,6 @@ static class Program
     
     private static Player.Player? player;
     private static List<Enemy.Enemy> enemies = [];
-
     private static Dictionary<string, Music>? music;
     private static Utility.MusicPlayer? musicPlayer;
 
@@ -30,7 +31,6 @@ static class Program
         Raylib.InitWindow(screenWidth, screenHeight, name);
         Raylib.InitAudioDevice();
 
-        Texture2D test = Raylib.LoadTexture(Path.Join("textures", "player.png"));
 
         player = new Player.Player();
         player.Init();
@@ -45,7 +45,7 @@ static class Program
         while (!Raylib.WindowShouldClose())
         {
             Update();
-            Draw(test);
+            Draw();
         }
         
         Raylib.CloseWindow();
@@ -59,12 +59,19 @@ static class Program
         foreach (var enemy in enemies)
         {
             enemy.Update();
+            if (Raylib.CheckCollisionRecs(player.ReturnCollisionShape(), enemy.ReturnCollisionShape())) {
+                player.DepleteHealth();
+            }
         }
 
         player?.Update(deltaTime);
+
+        if (player?.Health() <= 0) {
+            gameState = GameState.GameOver;
+        }
     }
 
-    public static void Draw(Texture2D test)
+    public static void Draw()
     {
         Raylib.BeginDrawing();
 

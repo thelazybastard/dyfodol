@@ -4,6 +4,7 @@ namespace Dyfodol.Enemy;
 
 class Enemy
 {
+    private Rectangle collisionShape;
     public void Update()
     {
         
@@ -12,5 +13,10 @@ class Enemy
     public void Draw()
     {
         
+    }
+
+    public Rectangle ReturnCollisionShape()
+    {
+        return collisionShape;
     }
 }
