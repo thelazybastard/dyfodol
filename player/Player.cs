@@ -1,3 +1,4 @@
+using System.Dynamic;
 using System.Numerics;
 using Raylib_cs;
 
@@ -8,20 +9,25 @@ class Player
     private int health = 100;
 
     private bool specialCooldown = false;
-    private int specialCooldownLength = 10000; // in milliseconds
+    private int specialCooldownLength = 10;
 
 
-    private int attackCooldownLength = 500; // in milliseconds
+    private int attackCooldownLength = 2;
     private bool attackCooldown = true;
 
 
     private bool heavyCooldown = false;
-    private int heavyCooldownLength = 2000; // in miliseconds
+    private int heavyCooldownLength = 5; // in miliseconds
 
     private Texture2D playerTexture = Raylib.LoadTexture(Path.Join("textures", "player.png"));
     private Rectangle collisionShape;
 
     private int movementSpeed = 300;
+
+    private bool canDash = true;
+    private double dashStarted = 0.0;
+    private double dashCooldownLength = 5;
+    private int dashSpeed = 10000000;
 
     private Vector2 direction = new Vector2(0,0);
     private Vector2 position;
@@ -49,7 +55,7 @@ class Player
         bool keyLeft = Raylib.IsKeyDown(KeyboardKey.A);
         bool keyUp = Raylib.IsKeyDown(KeyboardKey.W);
         bool keyDown = Raylib.IsKeyDown(KeyboardKey.S);
-        bool dash = Raylib.IsKeyPressed(KeyboardKey.Space);
+        bool dash = Raylib.IsKeyDown(KeyboardKey.Space);
 
         if (!(keyRight && keyLeft)) direction.X = 0;
         if (!(keyRight && keyLeft)) direction.Y = 0;
@@ -59,6 +65,26 @@ class Player
         if (keyUp) direction.Y = -1;
         if (keyDown) direction.Y = 1;
 
-        position +=  movementSpeed * Raymath.Vector2Normalize(direction) * deltaTime;
+        int speed;
+        if (dash && canDash)
+        {
+            
+            canDash = false;
+            speed = dashSpeed;
+            dashStarted = Raylib.GetTime();
+        }
+        else
+        {
+            speed = movementSpeed;
+        }
+
+
+        if (Raylib.GetTime() - dashStarted > dashCooldownLength) canDash = true;
+        position +=  speed * Raymath.Vector2Normalize(direction) * deltaTime;
+    }
+
+    public void DepleteHealth()
+    {
+        health -= 10;
     }
 }
