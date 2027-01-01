@@ -67,6 +67,13 @@ public class Builder : ContentBuilder
         //        Scale = 100.0f
         //    }
         // );
+        
+        // sounds
+        content.Include("battle_music.ogg");
+        content.Include("menu.ogg");
+        
+        // textures
+        content.Include("player.png");
 
         return content;
     }

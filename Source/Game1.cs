@@ -1,6 +1,8 @@
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Audio;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using Microsoft.Xna.Framework.Media;
 
 namespace dyfodol;
 
@@ -8,6 +10,11 @@ public class Game1 : Microsoft.Xna.Framework.Game
 {
     private GraphicsDeviceManager _graphics;
     private SpriteBatch _spriteBatch;
+
+    private Texture2D _playerTexture;
+
+    private Song _battleMusic;
+    private Song _menuMusic;
 
     public Game1()
     {
@@ -19,6 +26,8 @@ public class Game1 : Microsoft.Xna.Framework.Game
     protected override void Initialize()
     {
         // TODO: Add your initialization logic here
+        MediaPlayer.IsRepeating = true;
+        if (MediaPlayer.State == MediaState.Playing) MediaPlayer.Stop();
 
         base.Initialize();
     }
@@ -28,6 +37,12 @@ public class Game1 : Microsoft.Xna.Framework.Game
         _spriteBatch = new SpriteBatch(GraphicsDevice);
 
         // TODO: use this.Content to load your game content here
+        _playerTexture = Content.Load<Texture2D>("player");
+
+        _battleMusic = Content.Load<Song>("battle_music");
+        _menuMusic = Content.Load<Song>("menu");
+        
+        MediaPlayer.Play(_menuMusic);
     }
 
     protected override void Update(GameTime gameTime)
