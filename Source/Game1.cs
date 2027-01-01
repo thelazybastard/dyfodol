@@ -12,6 +12,8 @@ public class Game1 : Microsoft.Xna.Framework.Game
     private SpriteBatch _spriteBatch;
 
     private Texture2D _playerTexture;
+    private Texture2D _bulletTexture;
+    private Texture2D _rocketTexture;
 
     private Song _battleMusic;
     private Song _menuMusic;
@@ -38,6 +40,8 @@ public class Game1 : Microsoft.Xna.Framework.Game
 
         // TODO: use this.Content to load your game content here
         _playerTexture = Content.Load<Texture2D>("player");
+        _bulletTexture = Content.Load<Texture2D>("bullet");
+        _rocketTexture = Content.Load<Texture2D>("rocket");
 
         _battleMusic = Content.Load<Song>("battle_music");
         _menuMusic = Content.Load<Song>("menu");

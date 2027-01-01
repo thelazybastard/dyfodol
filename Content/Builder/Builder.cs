@@ -74,6 +74,8 @@ public class Builder : ContentBuilder
         
         // textures
         content.Include("player.png");
+        content.Include("bullet.png");
+        content.Include("rocket.png");
 
         return content;
     }
