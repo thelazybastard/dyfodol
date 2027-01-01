@@ -6,6 +6,15 @@ using Microsoft.Xna.Framework.Media;
 
 namespace dyfodol;
 
+enum GameState
+{
+    Menu,
+    RegularFight,
+    Boss,
+    GameOver,
+    Victory,
+}
+
 public class Game1 : Microsoft.Xna.Framework.Game
 {
     private GraphicsDeviceManager _graphics;
@@ -17,6 +26,14 @@ public class Game1 : Microsoft.Xna.Framework.Game
 
     private Song _battleMusic;
     private Song _menuMusic;
+
+    private Rectangle _startButton;
+
+    private SpriteFont _font;
+
+    private GameState _gameState;
+
+    private Rectangle _screen;
 
     public Game1()
     {
@@ -31,12 +48,16 @@ public class Game1 : Microsoft.Xna.Framework.Game
         MediaPlayer.IsRepeating = true;
         if (MediaPlayer.State == MediaState.Playing) MediaPlayer.Stop();
 
+        _gameState = GameState.Menu;
+
         base.Initialize();
     }
 
     protected override void LoadContent()
     {
         _spriteBatch = new SpriteBatch(GraphicsDevice);
+
+        _screen = GraphicsDevice.Viewport.Bounds;
 
         // TODO: use this.Content to load your game content here
         _playerTexture = Content.Load<Texture2D>("player");
@@ -45,6 +66,9 @@ public class Game1 : Microsoft.Xna.Framework.Game
 
         _battleMusic = Content.Load<Song>("battle_music");
         _menuMusic = Content.Load<Song>("menu");
+
+        Point buttonSize = new Point(200, 100);
+        _startButton = new Rectangle(new Point((_screen.Width / 2) - buttonSize.X, _screen.Height / 3), buttonSize);
         
         MediaPlayer.Play(_menuMusic);
     }
@@ -68,6 +92,22 @@ public class Game1 : Microsoft.Xna.Framework.Game
         GraphicsDevice.Clear(Color.CornflowerBlue);
 
         // TODO: Add your drawing code here
+        _spriteBatch.Begin();
+
+        switch (_gameState)
+        {
+            case GameState.Menu:
+            break;
+            case GameState.RegularFight:
+            break;
+            case GameState.Boss:
+            break;
+            case GameState.GameOver:
+            break;
+            case GameState.Victory:
+            break;
+                
+        }
 
         base.Draw(gameTime);
     }
